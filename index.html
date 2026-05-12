@@ -1,30 +1,67 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servomatrix | Building Management Systems & Automation Engineering</title>
-  <meta name="description" content="Servomatrix delivers expert BMS engineering, HVAC controls, DDC panel design, BACnet/Modbus integration, energy monitoring, and smart building solutions across commercial, industrial, and healthcare facilities." />
-  <meta name="keywords" content="BMS, building management systems, HVAC controls, DDC panels, BACnet, Modbus, energy monitoring, building automation, smart building, commissioning" />
-  <meta property="og:title" content="Servomatrix | BMS & Building Automation Engineering" />
-  <meta property="og:description" content="Precision-engineered building automation solutions for MEP contractors, developers, facility managers, and building owners." />
-  <meta property="og:type" content="website" />
-  <!-- Runs synchronously before CSS/React to prevent flash-of-wrong-theme -->
-  <script>
-    (function () {
-      var saved = localStorage.getItem('servomatrix-theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = saved || (prefersDark ? 'dark' : 'light');
-      if (theme === 'dark') document.documentElement.classList.add('dark');
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Servomatrix — BMS, BAS &amp; Controls Engineering | Building Automation Specialists</title>
+    <meta
+      name="description"
+      content="Servomatrix delivers building management and automation systems with engineering discipline — DDC panel design, BMS programming, BACnet and Modbus integration, commissioning, and energy monitoring for serious commercial, industrial, and institutional projects."
+    />
+    <meta name="keywords" content="BMS, BAS, building management system, building automation, HVAC controls, DDC panels, BACnet, Modbus, commissioning, energy monitoring, controls engineering Australia" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Servomatrix — Precision in Building Automation" />
+    <meta property="og:description" content="Engineer-led BMS, BAS, HVAC controls, DDC panel engineering, programming, integration, and commissioning. Built for contractors, consultants, developers, and facility teams." />
+    <meta property="og:url" content="https://www.servomatrix.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Prevent flash of wrong theme. Defaults to LIGHT (paper-warm) since this is a B2B engineering brand. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('servomatrix-theme');
+          if (saved === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Servomatrix",
+        "url": "https://www.servomatrix.com/",
+        "logo": "https://www.servomatrix.com/favicon.svg",
+        "description": "Specialist BMS, BAS, HVAC controls, and systems integration engineering.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Melbourne",
+          "addressRegion": "VIC",
+          "addressCountry": "AU"
+        },
+        "contactPoint": [{
+          "@type": "ContactPoint",
+          "contactType": "engineering",
+          "email": "engineering@servomatrix.com",
+          "areaServed": "AU",
+          "availableLanguage": "English"
+        }],
+        "sameAs": ["https://www.linkedin.com/company/servomatrix"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

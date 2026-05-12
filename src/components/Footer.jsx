@@ -1,78 +1,66 @@
 import { motion } from 'framer-motion'
+import { Link } from '@/lib/router'
+import BrandMark from './BrandMark'
 
-const serviceLinks = [
-  'BMS Integration', 'HVAC Controls', 'DDC Engineering', 'BACnet & Modbus', 'Energy Monitoring',
+const siteLinks = [
+  { to: '/services',     label: 'Services'     },
+  { to: '/capabilities', label: 'Capabilities' },
+  { to: '/sectors',      label: 'Sectors'      },
+  { to: '/about',        label: 'About'        },
+  { to: '/contact',      label: 'Contact'      },
 ]
-const companyLinks = [
-  { label: 'About',       href: '#about'    },
-  { label: 'Sectors',     href: '#sectors'  },
-  { label: 'Our Process', href: '#process'  },
-  { label: 'Contact',     href: '#contact'  },
-]
-const protocolLinks = ['BACnet IP', 'BACnet MSTP', 'Modbus RTU', 'Modbus TCP', 'LON / KNX']
-
-function smoothScroll(href) {
-  const el = document.querySelector(href)
-  if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' })
-}
 
 export default function Footer() {
   return (
     <motion.footer
-      className="footer"
+      className="site-footer"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
+      transition={{ duration: 0.6 }}
     >
-      <div className="container">
-        <div className="footer-inner">
+      <div className="wrap">
+        <div className="footer-grid">
 
           <div className="footer-brand">
-            <a href="#home" onClick={e => { e.preventDefault(); smoothScroll('#home') }} className="nav-logo">
-              <img src="/logo.svg" alt="Servomatrix" className="nav-logo-svg" />
-            </a>
-            <p>Building automation and controls engineering for the built environment.</p>
+            <Link to="/" className="brand">
+              <BrandMark />
+              Servomatrix
+            </Link>
+            <p>Precision in Building Automation — BMS · BAS · Controls · Systems Integration.</p>
           </div>
 
-          <div className="footer-links-group">
-            <h4>Services</h4>
+          <div className="footer-col">
+            <h4>Site</h4>
             <ul>
-              {serviceLinks.map(s => (
-                <li key={s}>
-                  <a href="#services" onClick={e => { e.preventDefault(); smoothScroll('#services') }}>{s}</a>
-                </li>
+              {siteLinks.map(l => (
+                <li key={l.to}><Link to={l.to}>{l.label}</Link></li>
               ))}
             </ul>
           </div>
 
-          <div className="footer-links-group">
-            <h4>Company</h4>
+          <div className="footer-col">
+            <h4>Contact</h4>
             <ul>
-              {companyLinks.map(l => (
-                <li key={l.label}>
-                  <a href={l.href} onClick={e => { e.preventDefault(); smoothScroll(l.href) }}>{l.label}</a>
-                </li>
-              ))}
+              <li><a href="mailto:engineering@servomatrix.com">engineering@servomatrix.com</a></li>
+              <li><a href="tel:+61300000000">+61 3 0000 0000</a></li>
+              <li>Melbourne, Australia</li>
             </ul>
           </div>
 
-          <div className="footer-links-group">
-            <h4>Protocols</h4>
+          <div className="footer-col">
+            <h4>Connect</h4>
             <ul>
-              {protocolLinks.map(p => (
-                <li key={p}>
-                  <a href="#services" onClick={e => { e.preventDefault(); smoothScroll('#services') }}>{p}</a>
-                </li>
-              ))}
+              <li><a href="https://www.linkedin.com/company/servomatrix" rel="noopener" target="_blank">LinkedIn</a></li>
+              <li><Link to="/privacy">Privacy</Link></li>
             </ul>
           </div>
 
         </div>
 
         <div className="footer-bottom">
-          <span>© 2025 Servomatrix. All rights reserved.</span>
-          <span className="footer-mono">servomatrix.com</span>
+          <span>© {new Date().getFullYear()} Servomatrix · ABN [number]</span>
+          <span>v2.0 / Built in Melbourne</span>
         </div>
       </div>
     </motion.footer>
