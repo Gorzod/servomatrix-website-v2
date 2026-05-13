@@ -129,9 +129,9 @@ export default function HomePage() {
             whileInView="whileInView"
             viewport={{ once: true, margin: '-80px' }}
           >
-            {credstrip.map(item => (
+            {credstrip.map((item, i) => (
               <motion.div key={item.num} className="credstrip-item" variants={staggerChild}>
-                <span className="credstrip-num">{item.num}</span>
+                <span className="credstrip-num" style={{ '--i': i }}>{item.num}</span>
                 <span className="credstrip-label">{item.label}</span>
               </motion.div>
             ))}

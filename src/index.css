@@ -10,23 +10,23 @@
    ============================================================= */
 
 :root {
-  /* Surfaces & ink (LIGHT default) */
-  --surface:   #F6F6F4;
-  --surface-2: #EFEFEC;
-  --surface-3: #E7E7E3;
-  --ink:       #14161A;
-  --ink-2:     #2A2D33;
-  --muted:     #6B6F76;
-  --muted-2:   #9A9DA3;
-  --rule:      #D8D8D3;
-  --accent:    #1E3A5F;
-  --accent-2:  #294E7E;
-  --signal:    #B8581A;
+  /* Surfaces & ink — UI/UX Pro Max "Trust & Authority" slate palette */
+  --surface:   #F8FAFC;  /* slate-50 */
+  --surface-2: #F1F5F9;  /* slate-100 */
+  --surface-3: #E2E8F0;  /* slate-200 */
+  --ink:       #020617;  /* slate-950 — body text */
+  --ink-2:     #334155;  /* slate-700 — secondary */
+  --muted:     #64748B;  /* slate-500 */
+  --muted-2:   #94A3B8;  /* slate-400 */
+  --rule:      #CBD5E1;  /* slate-300 */
+  --accent:    #0369A1;  /* sky-700 — the technical blue CTA */
+  --accent-2:  #0284C7;  /* sky-600 — hover */
+  --signal:    #B45309;  /* amber-700 — error/critical */
 
   /* Glass / nav */
-  --nav-bg:          rgba(246, 246, 244, 0.85);
-  --nav-bg-scrolled: rgba(246, 246, 244, 0.95);
-  --mobile-menu-bg:  #F6F6F4;
+  --nav-bg:          rgba(248, 250, 252, 0.85);
+  --nav-bg-scrolled: rgba(248, 250, 252, 0.95);
+  --mobile-menu-bg:  #F8FAFC;
 
   /* Type */
   --font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -53,21 +53,22 @@
 }
 
 :root.dark {
-  --surface:   #0E1116;
-  --surface-2: #14181F;
-  --surface-3: #1A1F27;
-  --ink:       #ECEEF1;
-  --ink-2:     #C2C6CD;
-  --muted:     #7C828B;
-  --muted-2:   #555B65;
+  /* Dark mode — mirror of Trust & Authority palette on slate-950 ground */
+  --surface:   #020617;  /* slate-950 */
+  --surface-2: #0F172A;  /* slate-900 */
+  --surface-3: #1E293B;  /* slate-800 */
+  --ink:       #F8FAFC;  /* slate-50 */
+  --ink-2:     #CBD5E1;  /* slate-300 */
+  --muted:     #64748B;  /* slate-500 */
+  --muted-2:   #475569;  /* slate-600 */
   --rule:      rgba(255, 255, 255, 0.08);
-  --accent:    #6FA8DC;
-  --accent-2:  #8DBDE6;
-  --signal:    #E08A3C;
+  --accent:    #38BDF8;  /* sky-400 — lit for dark */
+  --accent-2:  #7DD3FC;  /* sky-300 */
+  --signal:    #FBBF24;  /* amber-400 */
 
-  --nav-bg:          rgba(14, 17, 22, 0.85);
-  --nav-bg-scrolled: rgba(14, 17, 22, 0.94);
-  --mobile-menu-bg:  #0E1116;
+  --nav-bg:          rgba(2, 6, 23, 0.85);
+  --nav-bg-scrolled: rgba(2, 6, 23, 0.94);
+  --mobile-menu-bg:  #020617;
 }
 
 /* Reset / base ------------------------------------------------- */
@@ -210,7 +211,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .nav-list a {
   font-size: 14px;
   color: var(--ink-2);
-  padding: 8px 0;
+  padding: 14px 0; /* 44px+ touch target including line-height (WCAG AAA) */
   position: relative;
   transition: color var(--t-fast);
   font-weight: 500;
@@ -230,8 +231,8 @@ ul { list-style: none; padding: 0; margin: 0; }
   background: transparent;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   align-items: center;
   justify-content: center;
@@ -316,6 +317,13 @@ ul { list-style: none; padding: 0; margin: 0; }
   border-color: var(--ink);
 }
 .btn-primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn-accent {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.btn-accent:hover { background: var(--accent-2); border-color: var(--accent-2); }
+:root.dark .btn-accent { color: var(--surface); }
 .btn-outline {
   background: transparent;
   color: var(--ink);
@@ -457,6 +465,30 @@ ul { list-style: none; padding: 0; margin: 0; }
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.credstrip-num::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 var(--accent);
+  /* Single shared pulse cycle — items animate in sequence using --i offset.
+     Total cycle: 6 items * 0.45s stagger + 2.6s pulse = ~5.3s
+     Per UI/UX Pro Max rule: "Animate 1-2 elements per view max" — sequential
+     wave reads as a single living signal, not six. */
+  animation: metric-pulse 5.4s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.45s);
+}
+@keyframes metric-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(3, 105, 161, 0); }
+  4%   { box-shadow: 0 0 0 0 rgba(3, 105, 161, 0.55); }
+  18%  { box-shadow: 0 0 0 7px rgba(3, 105, 161, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(3, 105, 161, 0); }
 }
 .credstrip-label {
   font-size: 14px;
@@ -520,14 +552,29 @@ ul { list-style: none; padding: 0; margin: 0; }
   gap: var(--space-2);
   min-height: 220px;
   position: relative;
-  transition: background var(--t-fast);
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+  overflow: hidden;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
 }
 .service-card:hover { background: var(--surface-2); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover .svc-num { color: var(--accent); }
 .service-card .svc-num {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--muted);
+  transition: color var(--t-fast);
 }
 .service-card h3 {
   font-family: var(--font-display);
@@ -578,9 +625,24 @@ ul { list-style: none; padding: 0; margin: 0; }
   gap: var(--space-3);
   min-height: 260px;
   background: var(--surface);
+  position: relative;
+  overflow: hidden;
   transition: background var(--t-fast);
 }
+.cap::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
 .cap:hover { background: var(--surface-2); }
+.cap:hover::before { transform: scaleX(1); }
+.cap:hover .cap-num { color: var(--accent); }
+.cap-num { transition: color var(--t-fast); }
 .cap-head {
   display: flex;
   align-items: baseline;
@@ -666,9 +728,24 @@ ul { list-style: none; padding: 0; margin: 0; }
   flex-direction: column;
   gap: var(--space-2);
   background: var(--surface);
+  position: relative;
+  overflow: hidden;
   transition: background var(--t-fast);
 }
+.sector::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
 .sector:hover { background: var(--surface-2); }
+.sector:hover::before { transform: scaleX(1); }
+.sector:hover .sec-num { color: var(--accent); }
+.sec-num { transition: color var(--t-fast); }
 .sector .sec-num {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1226,13 +1303,14 @@ ul { list-style: none; padding: 0; margin: 0; }
   width: 100%;
 }
 .field select {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2314161A' fill='none' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23020617' fill='none' stroke-width='1.2'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 4px center;
   padding-right: 24px;
+  cursor: pointer;
 }
 :root.dark .field select {
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23ECEEF1' fill='none' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23F8FAFC' fill='none' stroke-width='1.2'/%3E%3C/svg%3E");
 }
 .field textarea { resize: vertical; min-height: 110px; padding: 12px 0; line-height: 1.5; }
 .field input:focus,
